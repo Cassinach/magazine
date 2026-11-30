@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-11",
+  "updated": "2026-12-01",
   "note": "定点観測ボードの元データ。routine が毎号更新する。pick を変えるときは reason と sources を必ず書き換えること。",
   "items": [
     {
@@ -7,30 +7,30 @@
       "layer": "Frontend",
       "topic": "メタフレームワーク",
       "pick": "Next.js",
-      "version": "16.4.6",
+      "version": "16.4.6（16.5.0-rc.1）",
       "alternatives": [
-        "TanStack Start 1.169.5",
-        "SvelteKit 3.2.0",
-        "Astro 7.4.10",
-        "Nuxt 4.6.4"
+        "TanStack Start 1.170.0",
+        "SvelteKit 3.4.1",
+        "Astro 7.4.13",
+        "Nuxt 4.7.1（Nitro v3 opt-in）"
       ],
-      "reason": "エコシステムと React 19.3 対応の速さは依然最大。11 月は 16.4.6 のバックポートのみで新脆弱性なし。use cache 系脆弱性のため 16.4.5 以上に固定。Vite ネイティブで RSC 不要なら TanStack Start 1.0（Rsbuild 対応も開始）が対抗。",
-      "last_checked": "2026-11-11",
+      "reason": "エコシステムと React 19.3 対応の速さは依然最大。11 月は 16.4.6 のまま新脆弱性なしで、16.5 は 11/28 に rc.0、11/30 に rc.1。安定版が出るまで 16.4.6 に固定。Vite ネイティブで RSC 不要なら TanStack Start 1.170（Vitest 統合）が対抗。Vue 側は Nuxt 4.7 が Nitro v3 へ橋を架けた。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "Next.js 最新版の確認（16.4.6）",
+          "title": "vercel/next.js Releases（v16.5.0-rc.1）",
+          "url": "https://github.com/vercel/next.js/releases",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "Release v16.4.6 · vercel/next.js",
           "url": "https://github.com/vercel/next.js/releases/tag/v16.4.6",
           "date": "2026-11-09"
         },
         {
-          "title": "Release v16.4.5 · vercel/next.js",
-          "url": "https://github.com/vercel/next.js/releases/tag/v16.4.5",
-          "date": "2026-11-03"
-        },
-        {
-          "title": "TanStack Start 1.0 is Stable",
-          "url": "https://tanstack.com/blog/tanstack-start-1-0",
-          "date": "2026-10-13"
+          "title": "TanStack/router Releases（react-start 1.170.0）",
+          "url": "https://github.com/TanStack/router/releases",
+          "date": "2026-11-28"
         }
       ]
     },
@@ -39,25 +39,25 @@
       "layer": "Frontend",
       "topic": "パッケージマネージャー",
       "pick": "pnpm",
-      "version": "12.19.0",
+      "version": "12.25.1",
       "alternatives": [
-        "npm 12.2.2",
-        "Bun 1.4.4",
-        "Yarn 4.18",
-        "vlt 1.6"
+        "npm 12.2.3",
+        "Bun 1.4.5",
+        "Yarn 4.18（11 月版は未確認）",
+        "vlt 1.8"
       ],
-      "reason": "Rust 製 12 系が latest。minimumReleaseAge 1 日・install スクリプト遮断・スキル個別承認の安全既定に加え、12.19 で pnpm fund と実験的 lockfile v13。npm 12 は release age の既定がない。",
-      "last_checked": "2026-11-11",
+      "reason": "Rust 製 12 系が latest。minimumReleaseAge 1 日・install スクリプト遮断・スキル個別承認の安全既定に加え、11 月は 12.20〜12.25.1 の 7 本で release-age 検査のバイパス修正（12.22）、資格情報の HTTPS 限定（12.23）、pnpm audit deprecations / engines（12.24）が入った。破壊的変更は platform variants 削除（12.23）。npm 12 は release age の既定がない。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "pnpm/pnpm Releases（v12.19.0）",
-          "url": "https://github.com/pnpm/pnpm/releases",
-          "date": "2026-11-10"
+          "title": "pnpm Blog: Release posts（12.20〜12.25.1）",
+          "url": "https://pnpm.io/blog/tags/release",
+          "date": "2026-11-29"
         },
         {
-          "title": "Release v11.0.0 · pnpm/pnpm",
-          "url": "https://github.com/pnpm/pnpm/releases/tag/v11.0.0",
-          "date": "2026-04-28"
+          "title": "pnpm/pnpm Releases（v12.25.1）",
+          "url": "https://github.com/pnpm/pnpm/releases",
+          "date": "2026-11-29"
         }
       ]
     },
@@ -66,24 +66,24 @@
       "layer": "Frontend",
       "topic": "ビルド／バンドラ",
       "pick": "Vite",
-      "version": "8.3.7",
+      "version": "8.4.0",
       "alternatives": [
-        "Turbopack（Next.js 同梱）",
-        "Rolldown 1.3.1 直接",
+        "Turbopack（Next.js 16.5 rc で minify-before-chunking 既定）",
+        "Rolldown 1.3.4 直接",
         "Rspack（TanStack Start が Rsbuild 対応）"
       ],
-      "reason": "SvelteKit 3、TanStack Start 1.0、Astro 7、Vitest 5 がすべて Vite 8 を要求。VoidZero の Cloudflare 合流後も MIT・中立を明記し、11 月 9 日に Vite Ecosystem Fund 初回配分で資金面も安定。Rolldown 1.3 は Vite 側が未対応なので overrides で強制しない。",
-      "last_checked": "2026-11-11",
+      "reason": "SvelteKit 3、TanStack Start 1.x、Astro 7、Vitest 5 がすべて Vite 8 を要求。8.4.0（11/26）で server.fs.strict: 'extended' と safe modules が入り、dev サーバーの配信範囲を明示できる。TanStack Start 1.170 が Vite プラグインを Vitest に接続し Vite 中心の統合がさらに進んだ。Rolldown は 1.3.4 だが Vite 側の同梱版に従い overrides で強制しない。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "vitejs/vite Releases（v8.3.7）",
-          "url": "https://github.com/vitejs/vite/releases/tag/v8.3.7",
-          "date": "2026-11-09"
+          "title": "Release v8.4.0 · vitejs/vite",
+          "url": "https://github.com/vitejs/vite/releases/tag/v8.4.0",
+          "date": "2026-11-26"
         },
         {
-          "title": "Launching the Vite Ecosystem Fund",
-          "url": "https://blog.cloudflare.com/launching-vite-ecosystem-fund/",
-          "date": "2026-11-09"
+          "title": "rolldown/rolldown Releases（v1.3.4）",
+          "url": "https://github.com/rolldown/rolldown/releases",
+          "date": "2026-11-26"
         }
       ]
     },
@@ -92,23 +92,23 @@
       "layer": "Frontend",
       "topic": "Lint／Format",
       "pick": "Biome",
-      "version": "2.6.6",
+      "version": "2.6.9",
       "alternatives": [
-        "oxlint 1.93 + oxfmt 0.78",
-        "ESLint 10.14 + Prettier 3.9（Vite Ecosystem Fund 受給）"
+        "oxlint 1.96 + oxfmt 0.81",
+        "ESLint 10 + Prettier 3.10（Nx 24.1 は ESLint 10 既定）"
       ],
-      "reason": "lint と format が 1 バイナリで安定しており HTML / Svelte / Astro も対応。oxlint/oxfmt は最速だが oxfmt が 0.x で週次に破壊的変更が入る。",
-      "last_checked": "2026-11-11",
+      "reason": "lint と format が 1 バイナリで安定しており HTML / Svelte / Astro も対応。11 月は 2.6.7〜2.6.9 で nursery ルール追加のみ。oxlint/oxfmt は最速だが oxfmt は 0.79→0.81 でも Angular / TOML / README 扱いに破壊的変更が続く。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "biomejs/biome Releases",
+          "title": "biomejs/biome Releases（CLI v2.6.9）",
           "url": "https://github.com/biomejs/biome/releases",
-          "date": "2026-11-06"
+          "date": "2026-11-24"
         },
         {
-          "title": "oxc-project/oxc Releases",
+          "title": "oxc-project/oxc Releases（oxlint v1.96.0 / oxfmt v0.81.0）",
           "url": "https://github.com/oxc-project/oxc/releases",
-          "date": "2026-11-06"
+          "date": "2026-11-30"
         }
       ]
     },
@@ -117,19 +117,19 @@
       "layer": "Frontend",
       "topic": "状態管理／データ取得",
       "pick": "TanStack Query + Zustand",
-      "version": "5.107.1 / 5.1.0",
+      "version": "5.108.4 / 5.1.0",
       "alternatives": [
         "Jotai 3.0",
-        "TanStack DB 1.0 rc.1.4",
+        "TanStack DB 1.0 rc.1.6",
         "SWR 2.5"
       ],
-      "reason": "Query はフレームワーク横断のサーバー状態層として既定のまま。Zustand 5.1 は破壊的変更なしで persist の非同期 rehydrate を追加、Jotai 3 は破壊的メジャー。TanStack DB は RC 段階。",
-      "last_checked": "2026-11-11",
+      "reason": "Query はフレームワーク横断のサーバー状態層として既定のまま（5.108.4 は GC タイマーの修正）。Zustand 5.1 は破壊的変更なしで 11 月の新版なし、Jotai 3 は破壊的メジャー。TanStack DB は 11 月も rc のまま GA せず。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "TanStack Query + Zustand 最新版の確認（5.107.1 / 5.1.0）",
+          "title": "TanStack/query Releases（5.108.4）",
           "url": "https://github.com/TanStack/query/releases",
-          "date": "2026-11-06"
+          "date": "2026-11-23"
         },
         {
           "title": "Release v5.1.0 · pmndrs/zustand",
@@ -137,9 +137,9 @@
           "date": "2026-11-06"
         },
         {
-          "title": "TanStack DB 1.0 RC1",
-          "url": "https://tanstack.com/blog/tanstack-db-1.0-rc1-going-all-in-on-oracles",
-          "date": "2026-10-29"
+          "title": "npm registry: @tanstack/db dist-tags（latest 1.0.0-rc.1.6）",
+          "url": "https://registry.npmjs.org/-/package/@tanstack/db/dist-tags",
+          "date": "2026-11-30"
         }
       ]
     },
@@ -148,29 +148,24 @@
       "layer": "Frontend",
       "topic": "UI コンポーネント／CSS",
       "pick": "Tailwind CSS + shadcn",
-      "version": "4.3.5 / 4.23.0",
+      "version": "4.3.5 / 4.23.1",
       "alternatives": [
         "Base UI 1.9",
         "Radix UI",
         "MUI 9.5"
       ],
-      "reason": "Tailwind 4.3 系はパッチのみの安定期。shadcn は Zod 4 と MCP SDK v2 に移行し、エージェントから組み込みやすいコンポーネント配布として最も整っている。",
-      "last_checked": "2026-11-11",
+      "reason": "Tailwind 4.3 系はパッチのみの安定期で 11 月の新版なし。shadcn 4.23.1（11/25）は minimatch の advisory 対応で ts-morph v28 に更新。Zod 4 と MCP SDK v2 に移行済みで、エージェントから組み込みやすいコンポーネント配布として最も整っている。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "Tailwind CSS + shadcn 最新版の確認（4.3.5 / 4.23.0）",
+          "title": "tailwindlabs/tailwindcss Releases（v4.3.5）",
           "url": "https://github.com/tailwindlabs/tailwindcss/releases/tag/v4.3.5",
           "date": "2026-11-06"
         },
         {
-          "title": "tailwindlabs/tailwindcss Releases",
-          "url": "https://github.com/tailwindlabs/tailwindcss/releases",
-          "date": "2026-11-06"
-        },
-        {
-          "title": "shadcn-ui/ui Releases（shadcn@4.23.0）",
+          "title": "shadcn-ui/ui Releases（shadcn@4.23.1）",
           "url": "https://github.com/shadcn-ui/ui/releases",
-          "date": "2026-10-27"
+          "date": "2026-11-25"
         }
       ]
     },
@@ -185,8 +180,8 @@
         "ArkType 2.2",
         "Effect Schema（Effect 4.x）"
       ],
-      "reason": "z.compile() / z.validate() で速度差がほぼ消え、shadcn や TanStack 周辺が Zod 4 に収斂。バンドルサイズ最優先なら Valibot、型レベル性能なら ArkType。",
-      "last_checked": "2026-11-11",
+      "reason": "z.compile() / z.validate() で速度差がほぼ消え、shadcn や TanStack 周辺が Zod 4 に収斂。11 月の新版なし。Nuxt 4.7 が runtimeConfig の検証に Standard Schema を採用し Zod / ArkType / Valibot を同列に扱うため、バンドルサイズ最優先なら Valibot、型レベル性能なら ArkType への差し替えは容易。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
           "title": "Zod 最新版の確認（4.6.7）",
@@ -194,14 +189,9 @@
           "date": "2026-10-12"
         },
         {
-          "title": "Release v4.5.0 · colinhacks/zod",
-          "url": "https://github.com/colinhacks/zod/releases/tag/v4.5.0",
-          "date": "2026-08-28"
-        },
-        {
-          "title": "Release effect@4.0.0",
-          "url": "https://github.com/Effect-TS/effect/releases/tag/effect%404.0.0",
-          "date": "2026-10-01"
+          "title": "Nuxt 4.7（runtimeConfig の Standard Schema 検証）",
+          "url": "https://nuxt.com/blog/v4-7",
+          "date": "2026-11-23"
         }
       ]
     },
@@ -210,24 +200,29 @@
       "layer": "Backend",
       "topic": "言語（新規サービス）",
       "pick": "TypeScript",
-      "version": "7.0.2（7.1 Beta）",
+      "version": "7.0.2（7.1 RC は 12/1 予定）",
       "alternatives": [
-        "Go 1.27",
-        "Python 3.15",
-        "Rust 1.99"
+        "Go 1.27.4",
+        "Python 3.15.2",
+        "Rust 1.100.1"
       ],
-      "reason": "フロントと型を共有でき、Go 製コンパイラの GA で型チェックのコストが消えた。7.1 RC は予定の 11 月 10 日を過ぎても未公開。Go 1.27.4（11/10 のセキュリティ修正）と Python 3.15 の lazy imports が対抗。",
-      "last_checked": "2026-11-11",
+      "reason": "フロントと型を共有でき、Go 製コンパイラの GA で型チェックのコストが消えた。7.1 RC は 11/10 予定から再延期で Iteration Plan は 12/1 に書き換え。Rust 1.100 は never 型・Allocator 安定化と Cargo の依存冷却期間で対抗力を増し、Go と Python は 11 月の新版なし。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "microsoft/TypeScript Releases",
-          "url": "https://github.com/microsoft/TypeScript/releases",
-          "date": "2026-10-20"
+          "title": "TypeScript 7.1 Iteration Plan #63703",
+          "url": "https://github.com/microsoft/TypeScript/issues/63703",
+          "date": "2026-11-26"
         },
         {
-          "title": "golang/go tags",
-          "url": "https://github.com/golang/go/tags",
-          "date": "2026-10-20"
+          "title": "npm registry: typescript dist-tags",
+          "url": "https://registry.npmjs.org/-/package/typescript/dist-tags",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "rust-lang/rust Releases（1.100.1）",
+          "url": "https://github.com/rust-lang/rust/releases",
+          "date": "2026-11-27"
         }
       ]
     },
@@ -236,24 +231,29 @@
       "layer": "Backend",
       "topic": "JS/TS ランタイム",
       "pick": "Node.js",
-      "version": "26.13.0 LTS",
+      "version": "26.13.1 LTS",
       "alternatives": [
-        "Bun 1.4",
-        "Deno 2.9（保守期間入り）",
+        "Bun 1.4.5",
+        "Deno 2.9（保守期間入り、7 週間更新なし）",
         "Cloudflare Workers / workerd"
       ],
-      "reason": "26 が LTS 入りして 2029 年 4 月までサポート。Deno は Cloudflare 合流で 1 年の保守後に開発終了、Bun 1.4 は Rust 書き換え直後で、最もリスクの低い既定は Node。11 月 11 日予定のセキュリティリリース（最高 High）が出たらすぐ更新。",
-      "last_checked": "2026-11-11",
+      "reason": "26 が LTS 入りして 2029 年 4 月までサポート。11/11 のセキュリティリリース（16 CVE、High 7）で 26.13.1 が出たので即更新。Deno は Cloudflare 合流後 7 週間更新なし、Bun 1.4.5 もセキュリティのみで、最もリスクの低い既定は Node。27 Alpha は 2 週おきで node:sqlite が stable に。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "Node.js 26.13.0 (LTS)",
-          "url": "https://nodejs.org/en/blog/release/v26.13.0",
-          "date": "2026-10-28"
+          "title": "Node.js Security Releases: Wednesday, November 11, 2026",
+          "url": "https://nodejs.org/en/blog/vulnerability/november-2026-security-releases",
+          "date": "2026-11-11"
         },
         {
-          "title": "Deno is joining Cloudflare",
-          "url": "https://deno.com/blog/cloudflare",
-          "date": "2026-10-09"
+          "title": "Node.js 26.13.1 (LTS)",
+          "url": "https://nodejs.org/en/blog/release/v26.13.1",
+          "date": "2026-11-11"
+        },
+        {
+          "title": "Bun v1.4.5",
+          "url": "https://bun.com/blog/bun-v1.4.5",
+          "date": "2026-11-19"
         }
       ]
     },
@@ -262,24 +262,24 @@
       "layer": "Backend",
       "topic": "Web フレームワーク",
       "pick": "Hono",
-      "version": "4.13.17",
+      "version": "4.13.23",
       "alternatives": [
-        "NestJS 12.4",
-        "Fastify 5.12",
-        "FastAPI 0.162"
+        "NestJS 12.6.3",
+        "Fastify 5.12.8（6 alpha.6）",
+        "FastAPI 0.163"
       ],
-      "reason": "Node / Bun / Workers / Deno で同じコードが動き、ランタイム再編のヘッジになる。4.13.16 のセキュリティ修正以上に固定し、5.0 RC は変更履歴が出るまで待つ。",
-      "last_checked": "2026-11-11",
+      "reason": "Node / Bun / Workers / Deno で同じコードが動き、ランタイム再編のヘッジになる。11 月は 7 パッチでセキュリティ 2 回（4.13.18、4.13.23）。4.13.23 は Bun での getPath() 迂回を直しているので Bun 利用者は必須、4.13.23 以上に固定。5.0 は rc.1 のまま GA せず、変更履歴が出るまで待つ。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "honojs/hono Releases",
+          "title": "honojs/hono Releases（v4.13.23）",
           "url": "https://github.com/honojs/hono/releases",
-          "date": "2026-11-07"
+          "date": "2026-11-26"
         },
         {
-          "title": "nestjs/nest Releases",
+          "title": "nestjs/nest Releases（v12.6.3）",
           "url": "https://github.com/nestjs/nest/releases",
-          "date": "2026-11-06"
+          "date": "2026-11-26"
         }
       ]
     },
@@ -288,24 +288,24 @@
       "layer": "Backend",
       "topic": "ORM／クエリビルダ",
       "pick": "Drizzle ORM",
-      "version": "0.45.4（1.0 rc.5）",
+      "version": "0.45.4（1.0 rc.6）",
       "alternatives": [
-        "Prisma 7.10（8 rc.23）",
+        "Prisma 7.10（8 rc.25）",
         "Kysely 0.29",
         "TypeORM 1.1"
       ],
-      "reason": "Drizzle 1.0 も Prisma 8 も RC のまま。Drizzle は安定版から 1.0 への移行差分が小さく（RQBv2 はオプトアウト可）、エッジ対応ドライバも最多。",
-      "last_checked": "2026-11-11",
+      "reason": "Drizzle 1.0 も Prisma 8 も RC のままで、11 月も破壊的変更が続く（rc.6 はドライバの出力デコード廃止、rc.25 は pg の peer 依存化と lc_monetary）。Drizzle は安定版から 1.0 への移行差分が小さく、エッジ対応ドライバも最多。RC で 2 週続けて破壊的変更がなくなるまで安定版で始める。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "drizzle-team/drizzle-orm Releases",
+          "title": "drizzle-team/drizzle-orm Releases（v1.0.0-rc.6）",
           "url": "https://github.com/drizzle-team/drizzle-orm/releases",
-          "date": "2026-10-21"
+          "date": "2026-11-20"
         },
         {
-          "title": "prisma/prisma Releases",
-          "url": "https://github.com/prisma/prisma/releases",
-          "date": "2026-11-06"
+          "title": "Release v8.0.0-rc.25 · prisma/prisma",
+          "url": "https://github.com/prisma/prisma/releases/tag/v8.0.0-rc.25",
+          "date": "2026-11-23"
         }
       ]
     },
@@ -314,19 +314,19 @@
       "layer": "Backend",
       "topic": "Python パッケージ管理",
       "pick": "uv",
-      "version": "0.13.7",
+      "version": "0.13.10",
       "alternatives": [
         "pip 26.3",
         "Poetry",
         "PDM"
       ],
-      "reason": "0.13 で Python 3.15 が既定になり uv audit も追加。pip 26.3 の pylock.toml 対応で標準側も追いついたが、1 ツールで完結するのは uv のみ。",
-      "last_checked": "2026-11-11",
+      "reason": "0.13 で Python 3.15 が既定になり uv audit も追加。0.13.10（11/24）はセキュリティリリースで uv.lock の整合性チェックを強化、0.13.9 で PEP 832 の .venv redirect をプレビュー対応。1 ツールで完結するのは uv のみ。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "astral-sh/uv Releases",
+          "title": "astral-sh/uv Releases（0.13.10）",
           "url": "https://github.com/astral-sh/uv/releases",
-          "date": "2026-11-03"
+          "date": "2026-11-24"
         },
         {
           "title": "pypa/pip tags",
@@ -340,24 +340,24 @@
       "layer": "Backend",
       "topic": "API スタイル／型共有",
       "pick": "Hono RPC（同一リポ）/ tRPC",
-      "version": "4.13.17 / 11.28.0",
+      "version": "4.13.23 / 11.35.1",
       "alternatives": [
         "oRPC",
         "OpenAPI（FastAPI / NestJS）",
-        "GraphQL"
+        "GraphQL（over HTTP 仕様が 11/12 に独立）"
       ],
-      "reason": "同一リポのフルスタックなら Hono RPC で追加レイヤーなし、TanStack Query 連携や subscription が要るなら tRPC 11（11.28 で streamedQuery 対応、v12 は未定）。",
-      "last_checked": "2026-11-11",
+      "reason": "同一リポのフルスタックなら Hono RPC で追加レイヤーなし、TanStack Query 連携や subscription が要るなら tRPC 11。tRPC は 11/30 に 11.33〜11.35 を連投し createTRPCClient<AppRouter>() を非推奨、routerType<AppRouter>() と link 宣言からの型付けに移行。新規コードは新方式で。v12 は未定。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "trpc/trpc Releases",
+          "title": "trpc/trpc Releases（v11.35.1）",
           "url": "https://github.com/trpc/trpc/releases",
-          "date": "2026-11-08"
+          "date": "2026-11-30"
         },
         {
-          "title": "honojs/hono Releases",
+          "title": "honojs/hono Releases（v4.13.23）",
           "url": "https://github.com/honojs/hono/releases",
-          "date": "2026-11-07"
+          "date": "2026-11-26"
         }
       ]
     },
@@ -366,19 +366,19 @@
       "layer": "Backend",
       "topic": "認証",
       "pick": "Better Auth",
-      "version": "1.7.20（1.8.0-beta.7）",
+      "version": "1.7.29（1.8.0-beta.12）",
       "alternatives": [
         "Auth.js 4.24（保守のみ）",
         "Clerk",
         "WorkOS AuthKit"
       ],
-      "reason": "Vercel 傘下で開発が続く唯一の OSS TS 認証ライブラリ。11 月は 10 日間で 6 パッチと週次以上の更新が前提。Auth.js は事実上メンテナンスモード。",
-      "last_checked": "2026-11-11",
+      "reason": "Vercel 傘下で開発が続く唯一の OSS TS 認証ライブラリ。1.7.28 がパスワードリセット・ユーザー削除後に secondary storage でセッションが残る問題を修正したので 1.7.28 以上を推奨。1.8 は beta.12 で OAuth プロバイダ（PAR / DPoP / CIBA）に破壊的変更が多く、安定版待ち。Auth.js は事実上メンテナンスモード。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "better-auth/better-auth Releases",
+          "title": "better-auth/better-auth Releases（1.7.29 / 1.8.0-beta.12）",
           "url": "https://github.com/better-auth/better-auth/releases",
-          "date": "2026-11-05"
+          "date": "2026-11-28"
         },
         {
           "title": "nextauthjs/next-auth Releases",
@@ -392,29 +392,29 @@
       "layer": "Infra",
       "topic": "ホスティング（Web アプリ）",
       "pick": "Cloudflare Workers（+Containers）",
-      "version": "wrangler 4.160",
+      "version": "wrangler 4.169",
       "alternatives": [
-        "Vercel（Fluid compute）",
+        "Vercel（Fluid compute、Pro の標準ビルドは従量課金へ）",
         "AWS Lambda Web Functions",
         "Fly.io"
       ],
-      "reason": "1 アカウントでエッジ・コンテナ・KV/D1/R2・Workflows・Observability が揃い、月 $5 の床で完結する。Vite と Deno のチームが合流し、ツールチェーンの投資先としても本命。Next.js 中心なら Vercel。12 月 1 日の Observability 課金変更に注意。",
-      "last_checked": "2026-11-11",
+      "reason": "1 アカウントでエッジ・コンテナ・KV/D1/R2・Workflows・Observability が揃い、月 $5 の床で完結する。11/18 の製品別支出上限で床の運用が守りやすくなった。12/1 から Observability が GB 課金、互換日付 2026-12-22 以降は fetch のリダイレクトが既定で reject されるので注意。wrangler から cf CLI（1.0 RC）へ移行中。Next.js 中心なら Vercel。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "Cloudflare Workers（+Containers） 最新版の確認（wrangler 4.160.0）",
+          "title": "cloudflare/workers-sdk Releases（wrangler@4.169.1）",
           "url": "https://github.com/cloudflare/workers-sdk/releases",
-          "date": "2026-11-10"
+          "date": "2026-11-29"
         },
         {
-          "title": "Containers and Sandboxes are now generally available",
-          "url": "https://developers.cloudflare.com/changelog/2026-04-13-containers-sandbox-ga",
-          "date": "2026-04-13"
+          "title": "Reject redirects in Workers fetch requests（Cloudflare changelog）",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-11-28-fetch-redirect-error/",
+          "date": "2026-11-28"
         },
         {
-          "title": "Everything we launched during Birthday Week 2026",
-          "url": "https://blog.cloudflare.com/birthday-week-2026-wrap-up/",
-          "date": "2026-10-02"
+          "title": "Cloudflare changelog（11/18 支出上限・cf CLI 1.0 RC）",
+          "url": "https://developers.cloudflare.com/changelog/",
+          "date": "2026-11-30"
         }
       ]
     },
@@ -423,25 +423,25 @@
       "layer": "Infra",
       "topic": "マネージド DB",
       "pick": "Supabase（Postgres）",
-      "version": "2026-11 時点（OrioleDB 公開ベータ）",
+      "version": "2026-11 時点（PostgreSQL 19 GA、Supabase 側の提供は未告知）",
       "alternatives": [
         "Neon / Lakebase Postgres",
         "PlanetScale Postgres（Neki）",
-        "Cloudflare D1",
+        "Cloudflare D1（インデックス推奨機能）",
         "Turso"
       ],
-      "reason": "Postgres・認証・ストレージ・Realtime が無料枠に揃い、Turso 買収で「大きな Postgres」と「小さな SQLite 多数」の両方を 1 社で持つ。10 月末に OrioleDB 公開ベータと Multigres（シャーディング）を発表。",
-      "last_checked": "2026-11-11",
+      "reason": "Postgres・認証・ストレージ・Realtime が無料枠に揃い、Turso 買収で「大きな Postgres」と「小さな SQLite 多数」の両方を 1 社で持つ。PostgreSQL 19 は 11/19 に GA（REPACK、pg_plan_advice）、11/12 の定例更新は 52 CVE で 14 系は EOL。Supabase の 11 月の発表は Knowledge Base（11/23）のみで、19 の提供開始は未告知。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "Introducing DBArena（Supabase Blog）",
-          "url": "https://supabase.com/blog/introducing-dbarena",
-          "date": "2026-10-30"
+          "title": "PostgreSQL 19 Released!",
+          "url": "https://www.postgresql.org/about/news/postgresql-19-released-3449/",
+          "date": "2026-11-19"
         },
         {
-          "title": "Supabase Raises $150M, Buys Turso（Verdict）",
-          "url": "https://www.verdict.co.uk/supabase-150m-funding-turso-acquisition/",
-          "date": "2026-10-02"
+          "title": "Supabase Blog（Introducing Supabase Knowledge Base）",
+          "url": "https://supabase.com/blog",
+          "date": "2026-11-23"
         }
       ]
     },
@@ -450,24 +450,24 @@
       "layer": "Infra",
       "topic": "IaC",
       "pick": "OpenTofu",
-      "version": "1.13.9",
+      "version": "1.13.11",
       "alternatives": [
-        "Terraform 1.17（Policy GA）",
+        "Terraform 1.17.2（Policy GA）",
         "Pulumi 3.274",
         "SST 4.17"
       ],
-      "reason": "MPL ライセンスで HCL 互換、Windows ARM64 と lint 実験が入り 2027-08 までサポート。Terraform 1.17 の Policy GA は個人開発ではほぼ不要。",
-      "last_checked": "2026-11-11",
+      "reason": "MPL ライセンスで HCL 互換、2027-08 までサポート。1.13.11（11/30）は ssh provisioner の bastion_host_key に関するセキュリティ修正で、bastion 構成は挙動が変わる。1.13.10 で Go 1.27.4 に更新。Terraform 1.17.2 は性能とバグ修正のみで、Policy GA は個人開発ではほぼ不要。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "opentofu/opentofu Releases",
+          "title": "opentofu/opentofu Releases（v1.13.11）",
           "url": "https://github.com/opentofu/opentofu/releases",
-          "date": "2026-11-05"
+          "date": "2026-11-30"
         },
         {
-          "title": "hashicorp/terraform v1.17.0",
-          "url": "https://github.com/hashicorp/terraform/releases/tag/v1.17.0",
-          "date": "2026-10-21"
+          "title": "hashicorp/terraform Releases（v1.17.2）",
+          "url": "https://github.com/hashicorp/terraform/releases",
+          "date": "2026-11-11"
         }
       ]
     },
@@ -476,24 +476,29 @@
       "layer": "Infra",
       "topic": "CI／CD",
       "pick": "GitHub Actions",
-      "version": "runner 2.338.2 / actions.lock GA",
+      "version": "actions.lock GA / RHEL ランナー GA",
       "alternatives": [
         "GitLab CI 19.5",
         "セルフホステッドランナー",
         "Workers Builds / Vercel Git 連携"
       ],
-      "reason": "公開リポは無料、arm64 ランナー GA、10 月 28 日に workflow lockfile（actions.lock）が GA。ubuntu-latest の 26.04 移行は 11 月 19 日完了予定で、壊れたら 24.04 に固定すること。",
-      "last_checked": "2026-11-11",
+      "reason": "公開リポは無料、arm64 ランナー GA、actions.lock GA、11/19 に RHEL ランナーイメージ GA。ubuntu-latest の 26.04 移行完了の告知は 11/30 時点で見当たらず、runs-on に ubuntu-26.04 か ubuntu-24.04 を明示して揺れを消す。ARM32 ランナーは退役。特集のとおり、環境のブランチ制限と承認者必須を本番 environment に付けること。",
+      "last_checked": "2026-12-01",
       "sources": [
+        {
+          "title": "Red Hat Enterprise Linux runner images now generally available",
+          "url": "https://github.blog/changelog/2026-11-19-red-hat-enterprise-linux-runner-images-now-generally-available",
+          "date": "2026-11-19"
+        },
+        {
+          "title": "Actions for ARM32 Linux & Windows retirement",
+          "url": "https://github.blog/changelog/2026-11-12-actions-for-arm32-linux-windows-retirement",
+          "date": "2026-11-12"
+        },
         {
           "title": "GitHub Actions workflow lockfiles are generally available",
           "url": "https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available",
           "date": "2026-10-28"
-        },
-        {
-          "title": "Ubuntu 26 generally available and latest migration",
-          "url": "https://github.blog/changelog/2026-09-17-ubuntu-26-generally-available-and-latest-migration",
-          "date": "2026-09-17"
         }
       ]
     },
@@ -502,29 +507,24 @@
       "layer": "Infra",
       "topic": "オブザーバビリティ",
       "pick": "OpenTelemetry JS + Sentry",
-      "version": "3.1.1 / 11.12.0",
+      "version": "3.1.1 / 11.21.0",
       "alternatives": [
-        "Cloudflare Observability（12 月から GB 課金）",
+        "Cloudflare Observability（12/1 から GB 課金）",
         "Grafana Cloud",
         "Datadog"
       ],
-      "reason": "OTel JS 3.0 は破壊的メジャーだったので新規は 3 系から始めて移行をなくす。Sentry の無料枠と OTel ネイティブのスパンで、一人分のエラー＋トレースは足りる。",
-      "last_checked": "2026-11-11",
+      "reason": "OTel JS 3.0 は破壊的メジャーだったので新規は 3 系から始めて移行をなくす（安定版は 3.1.1 のまま）。Sentry は 11 月に 11.13〜11.21 の 9 マイナーで、11.18 が Hono 5 対応、11.16 で TanStack Start SDK が安定版。無料枠と OTel ネイティブのスパンで一人分のエラー＋トレースは足りる。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "OpenTelemetry JS + Sentry 最新版の確認（3.1.1 / 11.12.0）",
+          "title": "open-telemetry/opentelemetry-js Releases（3.1.1）",
           "url": "https://github.com/open-telemetry/opentelemetry-js/releases",
-          "date": "2026-11-10"
+          "date": "2026-11-12"
         },
         {
-          "title": "opentelemetry-js v3.0.0",
-          "url": "https://github.com/open-telemetry/opentelemetry-js/releases/tag/v3.0.0",
-          "date": "2026-10-20"
-        },
-        {
-          "title": "getsentry/sentry-javascript Releases",
+          "title": "getsentry/sentry-javascript Releases（11.21.0）",
           "url": "https://github.com/getsentry/sentry-javascript/releases",
-          "date": "2026-11-05"
+          "date": "2026-11-30"
         }
       ]
     },
@@ -533,24 +533,24 @@
       "layer": "Infra",
       "topic": "コンテナ／オーケストレーション",
       "pick": "Docker Engine + Compose",
-      "version": "29.9.3 / 5.7.0",
+      "version": "29.10.1 / 5.8.1",
       "alternatives": [
         "Podman 6.1",
-        "Kubernetes 1.37（マネージド）",
+        "Kubernetes 1.38（12/16 GA、マネージド）",
         "Cloudflare Containers"
       ],
-      "reason": "一人開発では Compose v5 と Engine 29 の containerd store + lazy-pull で運用上の利点はほぼ得られ、k8s はホスティング先ではなく学習対象。",
-      "last_checked": "2026-11-11",
+      "reason": "一人開発では Compose と Engine 29 で運用上の利点はほぼ得られ、29.10 GA の Jobs（実験的）と Compose 5.8 の jobs: で cron コンテナも不要になる。29.10.1 は 2 CVE 修正。loopback を insecure registry 扱いしなくなる破壊的変更に注意。k8s はホスティング先ではなく学習対象。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "moby/moby Releases",
+          "title": "moby/moby Releases（docker-v29.10.1）",
           "url": "https://github.com/moby/moby/releases",
-          "date": "2026-11-03"
+          "date": "2026-11-24"
         },
         {
-          "title": "docker/compose Releases",
+          "title": "docker/compose Releases（v5.8.1）",
           "url": "https://github.com/docker/compose/releases",
-          "date": "2026-11-02"
+          "date": "2026-11-27"
         }
       ]
     },
@@ -561,17 +561,23 @@
       "pick": "COLMAP（global_mapper）+ MapAnything",
       "version": "4.2.1 / 1.1.0",
       "alternatives": [
-        "VGGT-Ω（商用は申請制）",
+        "VGGT-Ω（商用は申請制、SpatialArena 総合 1 位）",
         "Depth Anything 3（Giant は NC）",
-        "AMB3R-SLAM（長尺向け）"
+        "VGGT-μ（姿勢のみ 120M、長尺向け）",
+        "LingBot-Map 2.0（ストリーミング＋再固定化）"
       ],
-      "reason": "4.2 系で学習ベースマッチング LoMa と多成分 global SfM が入り精度と速度のバランスが最も安定。feed-forward 系は NC ライセンスが多い中、MapAnything は Apache 版重みがあり他モデルも同一 API で差し替え可能。",
-      "last_checked": "2026-11-11",
+      "reason": "4.2 系で学習ベースマッチング LoMa と多成分 global SfM が入り精度と速度のバランスが最も安定。11 月は COLMAP が LoMa / FlexGlue のモデルと ONNX Runtime を自前ミラーで配布し始め、学習ベース特徴量の運用基盤が固まった。SpatialArena（11/24）では feed-forward 上位が VGGT-Ω / π³-X / DA3-G で NC や申請制が多い中、MapAnything は Apache 版重みがあり同一 API で差し替え可能。長尺は専用機構（再固定化・固定キー・姿勢専用）が要るというのが今月の結論。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "colmap/colmap Releases",
+          "title": "colmap/colmap Releases（models-loma / models-flexglue）",
           "url": "https://github.com/colmap/colmap/releases",
-          "date": "2026-09-29"
+          "date": "2026-11-22"
+        },
+        {
+          "title": "SpatialArena（arXiv 2611.32816）",
+          "url": "https://arxiv.org/abs/2611.32816",
+          "date": "2026-11-24"
         },
         {
           "title": "MapAnything CHANGELOG",
@@ -588,25 +594,26 @@
       "version": "SPZ lib 3.0.0",
       "alternatives": [
         "メッシュ（生成系は TRELLIS.2）",
-        "NeRF（nerfstudio は停滞）"
+        "NeRF（nerfstudio は停滞）",
+        "4D 楕円体（4EVER、動画向け）"
       ],
-      "reason": "Khronos 拡張の批准と three.js / Babylon / Open3D のネイティブ実装が 2026 年秋に揃い、配布と表示の互換性が事実上決着。NeRF 系ツールは更新停止。",
-      "last_checked": "2026-11-11",
+      "reason": "Khronos 拡張の批准と three.js / Babylon / Open3D のネイティブ実装が 2026 年秋に揃い、配布と表示の互換性が事実上決着。11 月も学習（SprintGS）・剪定（AnyPrune）・厳密描画（4EVER）・Tensor Core 描画（MatrixSplat、NeurIPS 2026）と研究の厚みが増した。交換形式は SPZ v4 のまま変更なし。NeRF 系ツールは更新停止。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "3D Gaussian Splatting（交換形式 SPZ v4） 最新版の確認（SPZ lib 3.0.0）",
+          "title": "nianticlabs/spz Releases（3.0.0）",
           "url": "https://github.com/nianticlabs/spz/releases",
-          "date": "2026-05-05"
-        },
-        {
-          "title": "nianticlabs/spz",
-          "url": "https://github.com/nianticlabs/spz",
           "date": "2026-05-05"
         },
         {
           "title": "KHR_gaussian_splatting",
           "url": "https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_gaussian_splatting",
-          "date": "2026-11-09"
+          "date": "2026-11-30"
+        },
+        {
+          "title": "SprintGS（arXiv 2611.33796）",
+          "url": "https://arxiv.org/abs/2611.33796",
+          "date": "2026-11-25"
         }
       ]
     },
@@ -617,13 +624,13 @@
       "pick": "Spark",
       "version": "2.4.0",
       "alternatives": [
-        "three.js ネイティブ GaussianSplat（r187）",
+        "three.js ネイティブ GaussianSplat（r187、r188 未発表）",
         "Spark Radix 0.0.1（WebGPU）",
-        "SuperSplat 3.7",
-        "Babylon.js 9.33"
+        "SuperSplat 3.9.2",
+        "Babylon.js 9.38"
       ],
-      "reason": "WebGL2 で動き paged LoD・SPZ v4 に対応する MIT ライブラリで、互換性では現時点で最も安全。WebGPU 前提にできるなら three.js ネイティブか Radix へ移行余地。",
-      "last_checked": "2026-11-11",
+      "reason": "WebGL2 で動き paged LoD・SPZ v4 に対応する MIT ライブラリで、互換性では現時点で最も安全。11 月は Spark・three.js とも更新なし、Babylon の GS 変更は Native 側のみ。SuperSplat 3.9.1 の「1M splat 以上は公開時に LOD 自動付与」は配信側の話でライブラリ選択には影響しない。WebGPU 前提にできるなら three.js ネイティブか Radix へ移行余地。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
           "title": "Spark CHANGELOG",
@@ -631,9 +638,14 @@
           "date": "2026-10-19"
         },
         {
-          "title": "three.js r186 Release",
-          "url": "https://github.com/mrdoob/three.js/releases/tag/r186",
-          "date": "2026-09-24"
+          "title": "mrdoob/three.js Releases（r187）",
+          "url": "https://github.com/mrdoob/three.js/releases",
+          "date": "2026-10-30"
+        },
+        {
+          "title": "playcanvas/supersplat Releases（v3.9.2）",
+          "url": "https://github.com/playcanvas/supersplat/releases",
+          "date": "2026-11-19"
         }
       ]
     },
@@ -645,27 +657,32 @@
       "version": "claude-opus-5-5（2026-09-22）",
       "alternatives": [
         "Claude Fable 5.2（$8/$40）",
-        "Claude Sonnet 5.5",
-        "GPT-6 Astra（$10/$50）",
-        "Gemini 4 Carbon（防御者限定）"
+        "GPT-6.2 Astra（$8/$40、11/17）",
+        "Gemini 4 Carbon（GA 11/10、12/1 から $4/$20）",
+        "Claude Sonnet 5.5"
       ],
-      "reason": "検証できた範囲でエージェント的コーディングと知的作業のスコアが最も高く、Opus 5 比 20% 安い。11 月 9 日の Fable 5.2（$8/$40）は多くのベンチで上回るが価格は 2 倍で、公式も「まず Opus 5.5、足りなければ Fable 5.2」。Gemini 4 Carbon は防御者限定提供で一般には未提供。",
-      "last_checked": "2026-11-11",
+      "reason": "検証できた範囲でエージェント的コーディングと知的作業のスコアが最も高く、$4/$20 で据え置き。11 月は GPT-6.2 Astra が $8/$40 で Fable 5.2 と同じ段に入り、Gemini 4 Carbon が一般公開されて 12/1 に Opus 5.5 と同価格になる。ただし今月確認できたベンチは各社の自社測定のみで pick を変える根拠にならない。Carbon は来号の最有力の対抗。Opus 4.5 は 2027-01-22 退役。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "Introducing Claude Opus 5.5",
-          "url": "https://www.anthropic.com/news/claude-opus-5-5",
-          "date": "2026-09-22"
+          "title": "Claude Platform: Pricing",
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "date": "2026-11-30"
         },
         {
-          "title": "Claude Fable 5.2 / Mythos 5.2",
-          "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
-          "date": "2026-11-09"
+          "title": "OpenAI API Pricing",
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "date": "2026-11-30"
         },
         {
-          "title": "Claude Platform: Models overview",
-          "url": "https://platform.claude.com/docs/en/models/overview",
-          "date": "2026-11-11"
+          "title": "Gemini 4 Carbon is now available",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+          "date": "2026-11-10"
+        },
+        {
+          "title": "Claude Platform: Model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+          "date": "2026-11-23"
         }
       ]
     },
@@ -674,25 +691,30 @@
       "layer": "AI",
       "topic": "コーディングエージェント",
       "pick": "Claude Code",
-      "version": "2.1.322",
+      "version": "2.1.332",
       "alternatives": [
-        "OpenAI Codex CLI 0.167.1",
-        "GitHub Copilot CLI 1.0.107（一次情報未確認）",
-        "Cursor（版未確認）",
-        "Gemini CLI"
+        "OpenAI Codex CLI 0.172.0",
+        "Gemini CLI 0.71.1",
+        "Cursor（CLI v2026.11.19、一次情報未確認）",
+        "GitHub Copilot CLI（未確認）"
       ],
-      "reason": "2.1.321 で Fable 5.2 が既定モデルになり、権限・サンドボックスの強化（denyInsteadOfPrompting、hooks onFailure: block）と MCP タスクのバックグラウンド化が最速で進む。Ollama 経由でローカルモデルでも動く。",
-      "last_checked": "2026-11-11",
+      "reason": "11 月は 8 本のリリースで権限・サンドボックスの修正が毎版入り（相対 deny ルール、symlink 越しの rm 確認、sandbox.failIfUnavailable、PreSkillShellCommand）、MCP サーバー由来の Skills（beta）と Code Mode の他クラウド対応が最速で進む。Ollama 経由でローカルモデルでも動く。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "anthropics/claude-code Releases",
+          "title": "anthropics/claude-code Releases（v2.1.332）",
           "url": "https://github.com/anthropics/claude-code/releases",
-          "date": "2026-11-10"
+          "date": "2026-11-25"
         },
         {
-          "title": "openai/codex Releases",
+          "title": "openai/codex Releases（0.172.0）",
           "url": "https://github.com/openai/codex/releases",
-          "date": "2026-11-10"
+          "date": "2026-11-24"
+        },
+        {
+          "title": "google-gemini/gemini-cli Releases（v0.71.1）",
+          "url": "https://github.com/google-gemini/gemini-cli/releases",
+          "date": "2026-11-24"
         }
       ]
     },
@@ -703,13 +725,13 @@
       "pick": "Qwen3.8-27B",
       "version": "2026-08-14 公開",
       "alternatives": [
-        "Ripple Preview 65B（Ollama 0.40.16）",
+        "Inkling 2 Mini 26B-A5.4B（約 20 GB、Ollama 0.40.17、Apple silicon 限定）",
+        "Ripple Preview 65B",
         "Flint 40B MoE（A2.5B）",
-        "gpt-oss-20b",
-        "Muse Spark Open 816B-A42B（512 GB 級）"
+        "Inkling 2 Small 594B-A17B（512 GB 級）"
       ],
-      "reason": "32 GB マシンで 4 ビット量子化の密 27B なら 64K 以上のコンテキストの余地が残り、Qwen-Max 級で最新のオープン公開。ライセンスはモデルカードで要確認。コーディング特化なら Flint。",
-      "last_checked": "2026-11-11",
+      "reason": "32 GB マシンで 4 ビット量子化の密 27B なら 64K 以上のコンテキストの余地が残り、Qwen-Max 級で最新のオープン公開。11/10 に Ollama へ入った Inkling 2 Mini は 20 GB で画像入力・ツール呼び出しに対応し有力だが、ライセンスがリリースノートに記載なく Ollama 版は Apple silicon 限定、SWE-Bench 79.2% も Ollama 記載値のみ。ライセンスと PC 対応が確認できれば来号で入れ替え候補。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
           "title": "QwenLM/Qwen3.8 README",
@@ -717,9 +739,14 @@
           "date": "2026-08-14"
         },
         {
-          "title": "Ollama v0.40.8（Flint）",
-          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.8",
-          "date": "2026-10-21"
+          "title": "Ollama v0.40.17（Inkling 2 Mini）",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.17",
+          "date": "2026-11-10"
+        },
+        {
+          "title": "Introducing Inkling 2 Small",
+          "url": "https://thinkingmachines.ai/news/inkling-2-small/",
+          "date": "2026-11-12"
         }
       ]
     },
@@ -728,30 +755,30 @@
       "layer": "AI",
       "topic": "ローカル LLM（ランタイム）",
       "pick": "Ollama",
-      "version": "0.40.16",
+      "version": "0.40.19",
       "alternatives": [
-        "llama.cpp b12263",
-        "mlx-lm 0.32",
-        "vLLM 0.33",
-        "LM Studio"
+        "llama.cpp b12868",
+        "mlx-lm 0.32.2",
+        "vLLM 0.34",
+        "LM Studio 0.4.26〜0.4.28"
       ],
-      "reason": "ollama launch で Claude Code / Codex / OpenCode に直結し、新モデルを数日で取り込み、TTS と OpenAI / Anthropic 互換エンドポイントを備える。",
-      "last_checked": "2026-11-11",
+      "reason": "ollama launch で Claude Code / Codex / OpenCode に直結し、新モデル（Inkling 2 Mini）を発表当日に取り込み、0.40.17 で launch claude が遅延ツール読み込みに対応、Apple silicon の同時リクエストにも対応。TTS と OpenAI / Anthropic 互換エンドポイントを備える。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "Ollama 最新版の確認（0.40.16）",
-          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.16",
-          "date": "2026-11-09"
-        },
-        {
-          "title": "ollama/ollama Releases",
+          "title": "ollama/ollama Releases（v0.40.19）",
           "url": "https://github.com/ollama/ollama/releases",
-          "date": "2026-11-03"
+          "date": "2026-11-28"
         },
         {
           "title": "ggml-org/llama.cpp Releases",
           "url": "https://github.com/ggml-org/llama.cpp/releases",
-          "date": "2026-11-08"
+          "date": "2026-11-30"
+        },
+        {
+          "title": "vllm-project/vllm Releases（v0.34.0）",
+          "url": "https://github.com/vllm-project/vllm/releases",
+          "date": "2026-11-16"
         }
       ]
     },
@@ -762,16 +789,16 @@
       "pick": "MCP（2026-07-28 版）+ Agent Skills",
       "version": "TS SDK 2.4.0 / Py SDK 2.3.0",
       "alternatives": [
-        "Vercel AI SDK 7",
-        "OpenAI Agents SDK 0.24",
+        "Vercel AI SDK 7.0.186",
+        "OpenAI Agents SDK 0.26.1（1.0 alpha.2）",
         "Google ADK 2.14",
         "LangGraph 1.2"
       ],
-      "reason": "ステートレス化した MCP と、同じ財団に移った Agent Skills が、上記フレームワークすべてが対象にするベンダー中立の土台になった。",
-      "last_checked": "2026-11-11",
+      "reason": "ステートレス化した MCP と、同じ財団に移った Agent Skills が、上記フレームワークすべてが対象にするベンダー中立の土台。11 月は仕様・SDK とも変更なしだが、Claude Code 2.1.332 が MCP サーバー経由の Skills を beta で載せ、Skills が MCP の上で配布される形が実装側で始まった。OpenAI Agents SDK 1.0 alpha は Codex をプロバイダ化し永続化形式を変える予定（破壊的）。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "MCP（2026-07-28 版）+ Agent Skills 最新版の確認（TS SDK 2.4.0 / Py SDK 2.3.0）",
+          "title": "modelcontextprotocol/typescript-sdk Releases（2.4.0）",
           "url": "https://github.com/modelcontextprotocol/typescript-sdk/releases",
           "date": "2026-10-23"
         },
@@ -781,9 +808,9 @@
           "date": "2026-07-28"
         },
         {
-          "title": "Donating Agent Skills to the Agentic AI Foundation",
-          "url": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation",
-          "date": "2026-10-22"
+          "title": "anthropics/claude-code Releases（v2.1.332、MCP サーバー由来 Skills）",
+          "url": "https://github.com/anthropics/claude-code/releases",
+          "date": "2026-11-25"
         }
       ]
     },
@@ -792,29 +819,24 @@
       "layer": "DX",
       "topic": "エディタ",
       "pick": "VS Code",
-      "version": "1.145",
+      "version": "1.148",
       "alternatives": [
-        "Zed 1.27.0",
-        "Cursor（版未確認）",
+        "Zed 1.30.2",
+        "Cursor（IDE v2026.11.19、版は要確認）",
         "JetBrains 2026.3"
       ],
-      "reason": "週次リリースで Copilot ハーネス既定化、Claude / Codex の同居（multi-harness）、Cloud sessions が入り、どのエージェントを使うにせよ母艦として選択肢が最も広い。",
-      "last_checked": "2026-11-11",
+      "reason": "週次リリースで 1.148（11/25）は Agent Host 応答 30% 高速化、エージェントによる Dev Container 作成、Agent Host Protocol 1.1.0。どのエージェントを使うにせよ母艦として選択肢が最も広い。Zed 1.31 pre のスレッド単位モデル選択は魅力だが幅では VS Code。Local harness は 2027 年 2 月削除予定。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "VS Code 最新版の確認（1.145（1.146 は Insiders））",
-          "url": "https://code.visualstudio.com/updates/v1_145",
-          "date": "2026-11-04"
+          "title": "VS Code 1.148 release notes",
+          "url": "https://code.visualstudio.com/updates/v1_148",
+          "date": "2026-11-25"
         },
         {
-          "title": "VS Code 1.145 release notes",
-          "url": "https://github.com/microsoft/vscode-docs/blob/main/release-notes/v1_145.md",
-          "date": "2026-11-04"
-        },
-        {
-          "title": "Zed v1.27.0",
-          "url": "https://github.com/zed-industries/zed/releases/tag/v1.27.0",
-          "date": "2026-11-04"
+          "title": "zed-industries/zed Releases（v1.30.2）",
+          "url": "https://github.com/zed-industries/zed/releases",
+          "date": "2026-11-25"
         }
       ]
     },
@@ -823,29 +845,24 @@
       "layer": "DX",
       "topic": "テスト（unit／e2e）",
       "pick": "Vitest + Playwright",
-      "version": "5.1.0 / 1.65.0",
+      "version": "5.1.2 / 1.65.1",
       "alternatives": [
         "Jest 30.5",
         "bun test",
         "Vitest Browser Mode"
       ],
-      "reason": "Node 22 以上を前提にできる新規なら、mock 自動クリアと --last-failed、Browser Mode の trace view を持つ Vitest 5 と、月次で機能が増える Playwright が事実上の標準。",
-      "last_checked": "2026-11-11",
+      "reason": "Node 22 以上を前提にできる新規なら、mock 自動クリアと --last-failed を持つ Vitest 5 と月次で機能が増える Playwright が事実上の標準。5.2.0-beta.1（11/30）の seed 再現は flaky 対策として期待。TanStack Start 1.170 が Vitest 5.1.1 以上を前提にした。Playwright は 1.65.1 の退行修正のみ。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "Vitest + Playwright 最新版の確認（5.1.0 / 1.65.0）",
-          "url": "https://github.com/microsoft/playwright/releases/tag/v1.65.0",
-          "date": "2026-11-05"
+          "title": "vitest-dev/vitest Releases（v5.1.2 / v5.2.0-beta.1）",
+          "url": "https://github.com/vitest-dev/vitest/releases",
+          "date": "2026-11-30"
         },
         {
-          "title": "Vitest v5.1.0",
-          "url": "https://github.com/vitest-dev/vitest/releases/tag/v5.1.0",
-          "date": "2026-11-02"
-        },
-        {
-          "title": "microsoft/playwright Releases",
-          "url": "https://github.com/microsoft/playwright/releases",
-          "date": "2026-11-05"
+          "title": "microsoft/playwright Releases（v1.65.1）",
+          "url": "https://github.com/microsoft/playwright/releases/tag/v1.65.1",
+          "date": "2026-11-13"
         }
       ]
     },
@@ -854,29 +871,29 @@
       "layer": "DX",
       "topic": "monorepo",
       "pick": "pnpm workspaces + Turborepo",
-      "version": "12.19.0 / 2.11.10",
+      "version": "12.25.1 / 2.11.13",
       "alternatives": [
-        "Nx 24.0",
+        "Nx 24.1（ESLint 10 既定）",
         "Bun workspaces",
         "moon 2.6"
       ],
-      "reason": "個人開発では Nx の機能量より、pnpm 12（devEngines による Node 固定）と turbo 2.11（turbo setup でツール provision、Cargo / uv 対応）の軽さが効く。",
-      "last_checked": "2026-11-11",
+      "reason": "個人開発では Nx の機能量より、pnpm 12（devEngines による Node 固定）と turbo 2.11 の軽さが効く。2.11.12 で pnpm v13 lockfile 対応と実験的 turbo trace（実行時に読まれたファイルから依存グラフ）、canary で turbo.lock を commit して CI で turbo setup する流れを整備中。",
+      "last_checked": "2026-12-01",
       "sources": [
         {
-          "title": "pnpm workspaces + Turborepo 最新版の確認（12.19.0 / 2.11.10）",
+          "title": "pnpm/pnpm Releases（v12.25.1）",
           "url": "https://github.com/pnpm/pnpm/releases",
-          "date": "2026-11-10"
+          "date": "2026-11-29"
         },
         {
-          "title": "Release v12.0.0 · pnpm/pnpm",
-          "url": "https://github.com/pnpm/pnpm/releases/tag/v12.0.0",
-          "date": "2026-08-26"
+          "title": "vercel/turborepo Releases（v2.11.13）",
+          "url": "https://github.com/vercel/turborepo/releases",
+          "date": "2026-11-30"
         },
         {
-          "title": "Turborepo v2.11.0",
-          "url": "https://github.com/vercel/turborepo/releases/tag/v2.11.0",
-          "date": "2026-09-18"
+          "title": "nrwl/nx Releases（24.1.0）",
+          "url": "https://github.com/nrwl/nx/releases",
+          "date": "2026-11-26"
         }
       ]
     }
