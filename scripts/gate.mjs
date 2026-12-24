@@ -136,7 +136,9 @@ function main() {
     else if (/^<meta\b/i.test(t) && /http-equiv\s*=\s*["']?refresh/i.test(t)) bad.push(`meta refresh: ${t.slice(0, 80)}`);
     if (/\son[a-z]+\s*=/i.test(t)) bad.push(`インラインイベントハンドラ: ${t.slice(0, 80)}`);
     if (/^<img\b/i.test(t)) {
-      if (!/\ssrc="data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+"/.test(t) || /\s(srcset|usemap)\s*=/i.test(t)) bad.push(`img は data URI の画像のみ: ${t.slice(0, 80)}`);
+      // テンプレの拡大表示用 <img id="lb-img" alt="">。src は空で、クリック時に JS が data: URI を入れる
+      const isLightbox = /^<img id="lb-img" alt="">$/.test(t);
+      if (!isLightbox && (!/\ssrc="data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+"/.test(t) || /\s(srcset|usemap)\s*=/i.test(t))) bad.push(`img は data URI の画像のみ: ${t.slice(0, 80)}`);
     } else if (/\s(src|srcset|action|formaction|poster|background)\s*=/i.test(t)) bad.push(`外部リソース属性: ${t.slice(0, 80)}`);
     if (/\s(href|xlink:href)\s*=\s*["']?\s*(javascript|vbscript|data|file):/i.test(t)) bad.push(`危険なスキーム: ${t.slice(0, 80)}`);
     if (/\sstyle\s*=\s*["'][^"']*(url\(|expression\(|@import)/i.test(t)) bad.push(`style 内の外部参照: ${t.slice(0, 80)}`);
